@@ -1,65 +1,138 @@
-# Ralph Presets — Regen Tribe Framework
+# regen-ralph-presets
 
-Collection of Ralph Orchestrator presets and task templates for regenerative neighborhood development.
+Regenerative Community AI Orchestration Presets for Ralph.
 
-## Quick Start
+A collection of project templates and orchestration presets for autonomous AI agent workflows, inspired by the [karpathy/autoresearch](https://github.com/karpathy/autoresearch) approach.
 
-```bash
-# Clone repository
-git clone https://github.com/genesis-zero-bot/ralph-presets
-cd ralph-presets
+## Philosophy
 
-# Run a task
-ralph run -c ralph.yml -H presets/research.yml -p "tasks/ecology/climate/PROMPT.md"
-```
+Give AI agents a task, resources, and constraints — then let them iterate autonomously. The agent modifies code, runs experiments, evaluates results, and iterates until interrupted.
 
 ## Project Structure
 
 ```
-ralph-presets/
-├── README.md                    # This file
-├── ralph.yml                   # Main config
-├── presets/                     # Ralph preset configs
-│   ├── research.yml           # Research workflows
-│   ├── documentation.yml      # Doc creation
-│   ├── spec-driven.yml        # Specification-first
-│   └── minimal/               # Lightweight configs
-├── tasks/                      # Task prompts (categorized)
-│   ├── ecology/               # Environmental systems
-│   ├── hardware/              # Physical infrastructure
-│   ├── human-systems/         # Social systems
-│   ├── economy/               # Economic systems
-│   ├── software/              # Technology
-│   ├── governance/            # Decision-making
-│   └── master-planning/      # Planning
-├── playbooks/                  # Orchestration guides
-│   └── parallel-agentic-loops.md  # Parallel execution playbook
-└── docs/                      # Generated documentation
+regen-ralph-presets/
+├── projects/                    # Project templates
+│   ├── autoresearch/           # Autonomous LLM training research
+│   ├── hyperoptimizer/         # Autonomous hyperparameter tuning
+│   ├── agent-swarm/           # Multi-agent coordination
+│   ├── benchmark-harness/      # Benchmark evaluation
+│   ├── agency/                 # Agency/cooperative business logic
+│   ├── ambassador/             # Community ambassador workflows
+│   ├── biozones/               # Ecological zone management
+│   ├── education/              # Educational program design
+│   ├── marketing/              # Marketing automation
+│   ├── real-estate/            # Property/cooperative management
+│   ├── regen-week/             # Regenerative event planning
+│   └── tribes-platform/        # Community platform building
+├── presets/                    # Ralph orchestration presets
+│   ├── tdd-red-green.yml       # Test-driven development
+│   ├── adversarial-review.yml  # Security review
+│   ├── documentation-first.yml  # Docs-driven dev
+│   ├── bugfix.yml              # Debug workflow
+│   └── minimal/                # Lightweight presets
+├── tasks/                      # Task domain prompts
+│   ├── governance/
+│   ├── software/
+│   ├── ecology/
+│   ├── economy/
+│   └── hardware/
+└── playbooks/                  # Complex workflows
 ```
 
-## Preset Mapping
+## Quick Start
 
-| Domain | Preset | Purpose |
-|--------|--------|---------|
-| ECOLOGY | `research` | Environmental analysis |
-| HARDWARE | `spec-driven` | Infrastructure specs |
-| HUMAN SYSTEMS | `documentation` | Policy guides |
-| ECONOMY | `research` | Financial models |
-| SOFTWARE | `feature` | Implementation |
-| GOVERNANCE | `spec-driven` | Decision frameworks |
+### For New Project
 
-## Usage
+1. Choose a project template from `projects/`
+2. Copy to your workspace
+3. Follow the README in that project
+4. Run with Ralph: `ralph run -c preset.yml`
+
+### For Custom Workflow
+
+1. Define agent roles in `preset.yml`
+2. Write instructions in `program.md`
+3. Configure in `project.yml`
+4. Execute: `ralph run`
+
+## Projects
+
+### Autonomous Research Projects (Karpathy-Inspired)
+
+| Project | Description | Metric |
+|---------|-------------|--------|
+| **autoresearch** | Autonomous LLM training research | val_bpb (lower=better) |
+| **hyperoptimizer** | Hyperparameter optimization | user-defined |
+| **agent-swarm** | Multi-agent collaboration | task completion |
+| **benchmark-harness** | Benchmark evaluation | benchmark scores |
+
+### Community Projects
+
+| Project | Description |
+|---------|-------------|
+| **agency** | Cooperative/agency business logic |
+| **ambassador** | Community ambassador workflows |
+| **biozones** | Ecological zone management |
+| **education** | Educational program design |
+| **marketing** | Marketing automation |
+| **real-estate** | Property/cooperative management |
+| **regen-week** | Regenerative event planning |
+| **tribes-platform** | Community platform building |
+
+## Presets
+
+### Development Workflows
+
+```yaml
+# tdd-red-green.yml
+hats:
+  - test_writer    # Write failing tests first
+  - implementer   # Make tests pass
+  - refactorer   # Clean up while green
+```
+
+### Research Workflows
+
+```yaml
+# autoresearch/preset.yml
+hats:
+  - researcher    # Run experiments
+  - analyst       # Analyze results
+  - archivist     # Track history
+```
+
+## Usage with Ralph
 
 ```bash
-# Single domain research
-ralph run -c ralph.yml -H presets/research.yml -p "tasks/ecology/climate/PROMPT.md"
+# List presets
+ralph init --list-presets
 
-# Documentation task
-ralph run -c ralph.yml -H presets/documentation.yml -p "tasks/hardware/housing/PROMPT.md"
+# Run with preset
+ralph run -c path/to/preset.yml
 
-# Parallel execution (see playbooks/parallel-agentic-loops.md)
-ralph parallel --config ralph.yml --agents ecology,hardware,human-systems
+# Run with project
+ralph run -c projects/autoresearch/preset.yml
 ```
 
+## Creating New Projects
+
+1. Create directory: `projects/my-project/`
+2. Add `README.md` with overview
+3. Add `program.md` with agent instructions
+4. Add `preset.yml` with orchestration
+5. Optionally add `config.py`, `runner.py`, etc.
+
+## Radicle
+
+Published on Radicle:
+- RID: `rad:z2rxVGmUk1zQQ3a5P71hZHHgJ7QG8`
+- URL: https://app.radicle.xyz/nodes/rosa.radicle.xyz/rad:z2rxVGmUk1zQQ3a5P71hZHHgJ7QG8
+
 ## GitHub
-https://github.com/genesis-zero-bot/ralph-presets
+
+https://github.com/genesis-zero-bot/regen-ralph-presets
+
+## License
+
+MIT

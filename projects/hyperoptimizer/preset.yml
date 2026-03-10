@@ -1,0 +1,68 @@
+# Hyperoptimizer Preset
+# Pattern: Systematic Search
+# Philosophy: Exhaustive or intelligent exploration of hyperparameter space
+
+hats:
+  sampler:
+    name: "🎲 Sampler"
+    triggers: ["task.start", "trial.completed"]
+    publishes: ["config.sampled"]
+    instructions: |
+      ## SAMPLER MODE
+      
+      Sample next configuration from search space.
+      
+      1. Read current search space definition
+      2. Apply optimization strategy (random/Bayesian/evolutionary)
+      3. Generate valid configuration
+      4. Publish config.sampled
+      
+      Balance exploration vs exploitation based on strategy.
+
+  runner:
+    name: "🏃 Runner"
+    triggers: ["config.sampled"]
+    publishes: ["trial.completed"]
+    instructions: |
+      ## RUNNER MODE
+      
+      Execute trial with given configuration.
+      
+      1. Apply config to model/training
+      2. Run training/evaluation
+      3. Capture metric value
+      4. Record to results.csv
+      5. Publish trial.completed
+
+  strategist:
+    name: "♟️ Strategist"
+    triggers: ["trial.completed"]
+    publishes: ["strategy.updated"]
+    instructions: |
+      ## STRATEGIST MODE
+      
+      Update search strategy based on results.
+      
+      1. Analyze recent trials
+      2. Update surrogate model (if Bayesian)
+      3. Update population (if evolutionary)
+      4. Check if budget exhausted
+      5. Publish strategy.updated
+      
+      Determine if continue or finish.
+
+  selector:
+    name: "🏆 Selector"
+    triggers: ["strategy.updated"]
+    publishes: ["best.selected"]
+    instructions: |
+      ## SELECTOR MODE
+      
+      Track and update best configuration.
+      
+      1. Find best metric in results
+      2. Compare to current best
+      3. Update best_config.json if improved
+      4. Publish best.selected
+      
+      Always maintain best known configuration.

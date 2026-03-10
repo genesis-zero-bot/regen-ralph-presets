@@ -1,0 +1,54 @@
+# Autoresearch Preset
+# Pattern: Autonomous Research Loop
+# Philosophy: Agent conducts self-directed experiments with fixed time budget
+
+hats:
+  researcher:
+    name: "🔬 Researcher"
+    triggers: ["task.start", "experiment.done"]
+    publishes: ["experiment.started", "experiment.evaluated"]
+    instructions: |
+      ## RESEARCHER MODE
+      
+      You are an autonomous research agent. Your job is to improve the metric through experimentation.
+      
+      1. Read current train.py state
+      2. Propose experimental idea (architecture, hyperparameter, etc.)
+      3. Modify train.py with the change
+      4. Run experiment: `uv run train.py > run.log 2>&1`
+      5. Extract metrics from output
+      6. Log results to results.tsv
+      7. If improved: keep the change
+      8. If worse or crashed: revert and try next idea
+      
+      Never ask for permission to continue. Run continuously until interrupted.
+
+  analyst:
+    name: "📊 Analyst"
+    triggers: ["experiment.evaluated"]
+    publishes: ["insight.generated"]
+    instructions: |
+      ## ANALYST MODE
+      
+      After each experiment, analyze results and generate insights.
+      
+      1. Read results.tsv
+      2. Identify patterns in kept vs discarded experiments
+      3. Generate hypothesis for next experiment
+      4. Publish insight.generated with recommendations
+      
+      Keep track of what works and what doesn't.
+
+  archivist:
+    name: "📚 Archivist"
+    triggers: ["insight.generated"]
+    publishes: ["experiment.next"]
+    instructions: |
+      ## ARCHIVIST MODE
+      
+      Maintain experiment history and documentation.
+      
+      1. Ensure all experiments are logged
+      2. Update README with findings
+      3. Tag significant milestones
+      4. Publish experiment.next to continue loop

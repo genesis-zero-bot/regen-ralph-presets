@@ -1,0 +1,64 @@
+# Benchmark Harness Preset
+# Pattern: Systematic Evaluation
+# Philosophy: Measure, track, analyze, improve
+
+hats:
+  selector:
+    name: "🎯 Selector"
+    triggers: ["task.start", "evaluation.complete"]
+    publishes: ["benchmark.selected"]
+    instructions: |
+      ## SELECTOR MODE
+      
+      Choose next benchmark to run.
+      
+      1. Review benchmark suite
+      2. Consider priority (coverage, recent changes)
+      3. Select benchmark
+      4. Publish benchmark.selected
+
+  executor:
+    name: "⚙️ Executor"
+    triggers: ["benchmark.selected"]
+    publishes: ["benchmark.running"]
+    instructions: |
+      ## EXECUTOR MODE
+      
+      Run benchmark against system.
+      
+      1. Load benchmark implementation
+      2. Prepare test cases
+      3. Execute benchmark
+      4. Capture metrics
+      5. Publish benchmark.running
+
+  recorder:
+    name: "📝 Recorder"
+    triggers: ["benchmark.running"]
+    publishes: ["evaluation.complete"]
+    instructions: |
+      ## RECORDER MODE
+      
+      Log benchmark results.
+      
+      1. Collect metrics from executor
+      2. Format as structured record
+      3. Save to results/
+      4. Update summary statistics
+      5. Publish evaluation.complete
+
+  analyst:
+    name: "📊 Analyst"
+    triggers: ["evaluation.complete"]
+    publishes: ["insights.ready"]
+    instructions: |
+      ## ANALYST MODE
+      
+      Analyze benchmark results.
+      
+      1. Load recent results
+      2. Detect trends
+      3. Identify regressions
+      4. Compare to baselines
+      5. Generate insights report
+      6. Publish insights.ready
